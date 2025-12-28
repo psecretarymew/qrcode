@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Select Form</title>
+<style>
+body { font-family: Arial; text-align:center; padding:40px; }
+button {
+    display:block;
+    margin:20px auto;
+    padding:15px;
+    width:250px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<h2>Select Form</h2>
+
+<button onclick="go('inspection')">Inspection Form</button>
+<button onclick="go('maintenance')">Maintenance Form</button>
+<button onclick="go('incident')">Incident Form</button>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+
+function go(type) {
+    if (type === "inspection")
+        location.href = "https://docs.google.com/forms/d/e/FORM1/viewform?entry.123=" + code;
+
+    if (type === "maintenance")
+        location.href = "https://docs.google.com/forms/d/e/FORM2/viewform?entry.456=" + code;
+
+    if (type === "incident")
+        location.href = "https://docs.google.com/forms/d/e/FORM3/viewform?entry.789=" + code;
+}
+</script>
+
+</body>
+</html>
